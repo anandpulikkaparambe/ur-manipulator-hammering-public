@@ -1,6 +1,6 @@
-# UR5 compliant hammering in Gazebo (ROS 2 Jazzy)
+# UR3e compliant hammering in Gazebo (ROS 2 Jazzy)
 
-A UR5 arm that hammers an object in simulation. It combines rigid motion planning with **Cartesian compliance control**, so the robot can make force-sensitive contact instead of following a stiff trajectory.
+A UR3e arm that hammers an object in simulation. It combines rigid motion planning with **Cartesian compliance control**, so the robot can make force-sensitive contact instead of following a stiff trajectory.
 
 ## How it works
 A custom C++ node runs the task in three phases:
@@ -37,7 +37,7 @@ Mean over 10 strikes, jerk in rad/s³:
 - Working around missing packages on a new ROS distribution (KDL instead of TRAC-IK on Jazzy).
 
 ## Tech
-ROS 2 Jazzy · MoveIt 2 · MoveIt Task Constructor · FZI Cartesian Controllers · ros2_control · Gazebo Harmonic · C++ · UR5
+ROS 2 Jazzy · MoveIt 2 · MoveIt Task Constructor · FZI Cartesian Controllers · ros2_control · Gazebo Harmonic · C++ · UR3e
 
 ---
 
