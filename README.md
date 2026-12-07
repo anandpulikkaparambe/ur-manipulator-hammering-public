@@ -57,7 +57,7 @@ Mean peak |jerk| in the 0.5 s after impact, rad/s³ (mean over 10 strikes):
 | UR20 | 1.3 | 77.8 | 21.2 | **81.6** | 18.0 | 12.5 |
 | UR30 | 4.3 | 81.8 | 46.2 | **106.8** | 41.9 | 10.7 |
 
-\* The UR16e hovers 3.5 cm lower and strikes 0.20 m deep instead of 0.15 m. The heavier arm lags the compliance target by about 6 cm and otherwise never reaches the block, so its values are not directly comparable with the other models.
+\* The UR16e hovers 3.5 cm lower and strikes 0.20 m deep instead of 0.15 m. The UR16e (27.3 kg, lighter than the UR10e) lags the compliance target by about 6 cm for reasons not yet identified, and otherwise never reaches the block, so its values are not directly comparable with the other models.
 
 What the comparison shows:
 - **wrist_1 takes the largest peak jerk on all 9 models.**
@@ -65,7 +65,7 @@ What the comparison shows:
 - **The e-Series model has lower impact jerk than the matching CB-Series model at every size.** For wrist_1: UR3e 311 vs UR3 394, UR5e 215 vs UR5 331, UR10e 91 vs UR10 245. The shoulder_pan jerk drops from 51–75 to under 7 rad/s³ on the UR3e and UR5e.
 - **On the UR3 and UR5 the impact adds the most jerk at wrist_1, wrist_2 and shoulder_pan** (red in the right-hand plot).
 
-These are simulation results. The differences between models come from the kinematics and inertia parameters in the Universal Robots description packages, with the same compliance-controller gains for every model. The collision geometry of the UR10, UR10e, UR16e, UR20 and UR30 uses estimated cylinder radii, because Universal Robots ships placeholder values for those models.
+These are simulation results. The differences between models come mainly from link geometry. The compliance controller uses the same virtual link masses and the same gains for every model, so the real masses from the Universal Robots description packages only enter in the Gazebo physics step. The collision geometry of the UR10, UR10e, UR16e, UR20 and UR30 uses estimated cylinder radii, because Universal Robots ships placeholder values for those models.
 
 ## What I learned
 - Tuning compliance stiffness and PD gains so the controller does not fight Gazebo's physics solver.
