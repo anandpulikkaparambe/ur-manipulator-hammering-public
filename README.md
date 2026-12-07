@@ -1,6 +1,10 @@
-# UR3e compliant hammering in Gazebo (ROS 2 Jazzy)
+# UR manipulator hammering analysis
 
-A UR3e arm that hammers an object in simulation. It combines rigid motion planning with **Cartesian compliance control**, so the robot can make force-sensitive contact instead of following a stiff trajectory.
+Compliant hammering with Universal Robots arms in Gazebo (ROS 2 Jazzy), with a joint-jerk analysis of each hammer impact on all 9 UR models: UR3, UR3e, UR5, UR5e, UR10, UR10e, UR16e, UR20 and UR30.
+
+The task combines rigid motion planning with **Cartesian compliance control**, so the robot makes force-sensitive contact instead of following a stiff trajectory. The default arm is a UR3. Each model has its own settings file (hover pose, strike depth, planning attempts and timeout), and one script runs a model end to end: simulation, recording, hammering and analysis.
+
+[Demo video](hammering.webm)
 
 ## How it works
 A custom C++ node runs the task in three phases:
@@ -9,7 +13,9 @@ A custom C++ node runs the task in three phases:
 3. **Compliant strikes:** the node reads the hammer head's pose from TF and streams Cartesian targets to drive the virtual spring downward, performs 10 consecutive strikes and retracts.
 
 ## Impact analysis: joint jerk
-I recorded the joint states at 100 Hz during the 10-strike sequence and computed the jerk of each joint (2nd derivative of joint velocity, Savitzky–Golay filtered) for the 0.5 s after the hammer lands on the block, compared with the 0.5 s before.
+I recorded the joint states at 100 Hz during the 10-strike sequence and computed the jerk of each joint (2nd derivative of joint velocity, Savitzky–Golay filtered) for the 0.5 s after the hammer lands on the block, compared with the 0.5 s before. An impact is the first sample at which the hammer rests on the block.
+
+### Single run in detail: UR3
 
 ![Joint jerk around the first strike](media/joint_jerk_strike1.png)
 
@@ -31,13 +37,44 @@ Mean over 10 strikes, jerk in rad/s³:
 
 ![Hammer height and joint jerk over all 10 strikes](media/joint_jerk_all_strikes.png)
 
+### Comparison across all 9 UR models
+
+Every model completed the sequence: 10 strikes each, with the hammer landing on the block at z = 0.270–0.273 m.
+
+![Joint jerk at impact for all 9 UR models](media/jerk_all_models.png)
+
+Mean peak |jerk| in the 0.5 s after impact, rad/s³ (mean over 10 strikes):
+
+| Model | shoulder_pan | shoulder_lift | elbow | wrist_1 | wrist_2 | wrist_3 |
+|---|---|---|---|---|---|---|
+| UR3 | 50.8 | 81.5 | 100.3 | **393.7** | 60.4 | 14.4 |
+| UR3e | 6.7 | 75.7 | 82.4 | **311.4** | 41.3 | 9.7 |
+| UR5 | 74.8 | 74.3 | 39.3 | **331.0** | 105.2 | 13.5 |
+| UR5e | 5.4 | 88.4 | 24.7 | **215.4** | 54.1 | 9.8 |
+| UR10 | 1.8 | 91.7 | 56.4 | **245.0** | 24.6 | 7.4 |
+| UR10e | 0.6 | 88.9 | 34.3 | **91.3** | 1.1 | 15.4 |
+| UR16e* | 13.9 | 127.7 | 237.5 | **335.3** | 220.2 | 9.8 |
+| UR20 | 1.3 | 77.8 | 21.2 | **81.6** | 18.0 | 12.5 |
+| UR30 | 4.3 | 81.8 | 46.2 | **106.8** | 41.9 | 10.7 |
+
+\* The UR16e hovers 3.5 cm lower and strikes 0.20 m deep instead of 0.15 m. The heavier arm lags the compliance target by about 6 cm and otherwise never reaches the block, so its values are not directly comparable with the other models.
+
+What the comparison shows:
+- **wrist_1 takes the largest peak jerk on all 9 models.**
+- **The impact matters less as the arm gets bigger.** The small arms (UR3, UR3e, UR5, UR5e) see 215–394 rad/s³ at wrist_1. On the UR10e, UR20 and UR30 it is 82–107 rad/s³. On these three arms the RMS jerk after impact is about the same as before contact, or lower (shoulder_lift: −18, −9 and −21 rad/s³). The impact barely stands out from the jerk of the motion itself.
+- **The e-Series model has lower impact jerk than the matching CB-Series model at every size.** For wrist_1: UR3e 311 vs UR3 394, UR5e 215 vs UR5 331, UR10e 91 vs UR10 245. The shoulder_pan jerk drops from 51–75 to under 7 rad/s³ on the UR3e and UR5e.
+- **On the UR3 and UR5 the impact adds the most jerk at wrist_1, wrist_2 and shoulder_pan** (red in the right-hand plot).
+
+These are simulation results. The differences between models come from the kinematics and inertia parameters in the Universal Robots description packages, with the same compliance-controller gains for every model. The collision geometry of the UR10, UR10e, UR16e, UR20 and UR30 uses estimated cylinder radii, because Universal Robots ships placeholder values for those models.
+
 ## What I learned
 - Tuning compliance stiffness and PD gains so the controller does not fight Gazebo's physics solver.
 - Simulation-time handling for TF lookups in a mixed MoveIt / ros2_control pipeline.
 - Working around missing packages on a new ROS distribution (KDL instead of TRAC-IK on Jazzy).
+- Adapting one task to 9 arm models. The heavy UR16e needed a lower hover pose and a deeper strike to reach the block. The long UR20 needed a longer OMPL planning timeout (10 s per attempt) to fold into the hover pose.
 
 ## Tech
-ROS 2 Jazzy · MoveIt 2 · MoveIt Task Constructor · FZI Cartesian Controllers · ros2_control · Gazebo Harmonic · C++ · UR3e
+ROS 2 Jazzy · MoveIt 2 · MoveIt Task Constructor · FZI Cartesian Controllers · ros2_control · Gazebo Harmonic · C++ · Python (NumPy, SciPy, Matplotlib) · Universal Robots UR3–UR30
 
 ---
 
