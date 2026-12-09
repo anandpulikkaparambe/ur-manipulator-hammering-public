@@ -1,6 +1,6 @@
 # UR manipulator hammering analysis
 
-Compliant hammering with Universal Robots arms in Gazebo (ROS 2 Jazzy), with a joint-jerk analysis of each hammer impact on all 9 UR models: UR3, UR3e, UR5, UR5e, UR10, UR10e, UR16e, UR20 and UR30. A second task has a UR5 [drive a nail into wood](#task-2-driving-a-nail-into-wood-ur5) until the nail head is flush.
+Compliant hammering with Universal Robots arms in Gazebo (ROS 2 Jazzy), with a joint-jerk analysis of each hammer impact on all 9 UR models: UR3, UR3e, UR5, UR5e, UR10, UR10e, UR16e, UR20 and UR30. Two more tasks drive a nail into wood: [Task 2](task2_nail/README.md) with one UR5, and [Task 3](task3_holder/README.md) with a second UR5 that picks the nail up and holds it while the hammer sets it.
 
 The task combines rigid motion planning with **Cartesian compliance control**, so the robot makes force-sensitive contact instead of following a stiff trajectory. The default arm is a UR3. Each model has its own settings file (hover pose, strike depth, planning attempts and timeout), and one script runs a model end to end: simulation, recording, hammering and analysis.
 
@@ -69,40 +69,26 @@ These are simulation results. The differences between models come mainly from li
 
 ## Task 2: Driving a nail into wood (UR5)
 
-The second task uses the same approach and controller switch, but the UR5 now has to drive a 2.0 x 40 mm nail into a wood block until the nail head is flush with the wood.
+The UR5 drives a 2.0 x 40 mm nail, pre-started 5 mm, into a wood block. It strikes until the nail head is flush with the wood instead of a fixed number of times. A longer swing (15 cm lift, 1.0 m/s target) drives the nail about 13 times further per strike than the first version, and the nail is flush after 20 strikes (about 40 s).
 
-**Holding the nail.** No second robot holds the nail: a gripper holding it would take every hit through the nail. Instead the nail is pre-started 5 mm into the wood, as a carpenter does with a first light tap, so it stands on its own.
+Details, results and limits: [task2_nail/README.md](task2_nail/README.md)
 
-**Nail model.** The nail sits on a prismatic joint. The wood resistance is Coulomb friction on that joint (300 N, a placeholder value), so the nail only moves while the hammer pushes harder than that. Only the nail head has a collision shape, so the shank can pass through the wood block.
+## Task 3: A second arm holds the nail (2 x UR5)
 
-**Closed-loop strikes.** Each strike moves the compliance target to a lift height above the nail head, centred on the nail axis. It then drives the target down at a set speed to below the nail head, streamed at 100 Hz. After each strike the node reads the nail depth. It stops as soon as the nail head is flush, instead of striking a fixed number of times.
+A second UR5 with a Robotiq 2F-140 gripper takes the nail from a stand on the table, puts it on the wood and holds it upright while the hammer arm taps it 5 mm deep. Then it lets go, and the hammer drives the nail flush (31 and 32 strikes, 52–54 s in two runs). The taps are short blows that rebound off the nail head, so the hammer no longer slides off the head onto the gripper.
 
-![Nail depth over time and drive per strike](media/nail_depth.png)
-
-| Swing | Hammer speed at contact | Drive per strike | Result |
-|---|---|---|---|
-| 0.5 m/s target, 8 cm lift | ~0.15 m/s | ~0.13 mm | 2.6 of 35 mm after 20 strikes |
-| 1.0 m/s target, 15 cm lift | ~0.48 m/s | ~1.75 mm | flush after 20 strikes (about 40 s) |
-
-What I found:
-- **The hammer only reaches the commanded speed with a long enough swing.** With an 8 cm lift the compliance controller reached only about 0.15 m/s against a 0.5 m/s target. With a 15 cm lift and a 1.0 m/s target the hammer hits at about 0.48 m/s, and the nail goes in about 13 times further per strike.
-- **The aim is good enough for the nail.** The hammer face lands within about 2 mm (x) and 5 mm (y) of the nail axis. The face is 40 mm wide, so every strike hits the nail head.
-- **Stop pushing when the job is done.** At first the robot kept pushing after the nail was flush. The hammer face pressed 1.5 mm into the stopped nail head, and when the hammer lifted, Gazebo pushed the 5 g nail back out by 1.7 mm. Now the push ends the moment the nail is flush, and the nail stays flush.
-
-Limits of this first version:
-- The nail goes in because the arm keeps pushing (about 460 N for about 0.7 s, limited by the wrist joint effort) against the 300 N friction, not because of the energy of the hit. Gazebo's 1 ms rigid contact cannot resolve a real steel-on-steel hit, which lasts about 0.2 ms.
-- Close to flush the contact force rises to about 950 N. In one strike the nail came back out 0.4 mm before the next strike drove it flush.
-- Next step: an impact model (Hertz / Hunt-Crossley contact) that gives the drive per strike from the hammer speed, to replace the constant friction.
+Details, results and limits: [task3_holder/README.md](task3_holder/README.md)
 
 ## What I learned
 - Tuning compliance stiffness and PD gains so the controller does not fight Gazebo's physics solver.
 - Simulation-time handling for TF lookups in a mixed MoveIt / ros2_control pipeline.
 - Working around missing packages on a new ROS distribution (KDL instead of TRAC-IK on Jazzy).
 - Closing the loop on the task result (nail depth) instead of a fixed strike count, and checking that the simulation does not reward the wrong behaviour (pushing on after the nail is flush).
+- Checking what really happens before tuning: forward kinematics on the recorded joint states showed that the hammer slid off the nail head onto the gripper while the arm kept pushing after the hit, and that the nail only moves in the first ~20 ms of contact.
 - Adapting one task to 9 arm models. The heavy UR16e needed a lower hover pose and a deeper strike to reach the block. The long UR20 needed a longer OMPL planning timeout (10 s per attempt) to fold into the hover pose.
 
 ## Tech
-ROS 2 Jazzy · MoveIt 2 · MoveIt Task Constructor · FZI Cartesian Controllers · ros2_control · Gazebo Harmonic · C++ · Python (NumPy, SciPy, Matplotlib) · Universal Robots UR3–UR30
+ROS 2 Jazzy · MoveIt 2 · MoveIt Task Constructor · FZI Cartesian Controllers · ros2_control · Gazebo Harmonic · C++ · Python (NumPy, SciPy, Matplotlib) · Universal Robots UR3–UR30 · Robotiq 2F-140
 
 ---
 
