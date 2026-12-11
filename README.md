@@ -9,7 +9,7 @@ A UR robot arm with a hammer in Gazebo (ROS 2 Jazzy). It started as one complian
 | 3 | [A second arm holds the nail](task3_holder/README.md) | Two arms share the space; strikes changed from press to blow after the hammer slid onto the gripper | Done |
 | 4 | [Pick the nail, place it anywhere, hammer it in](task4_pick/README.md) | Runtime IK for any stand and target; impact nail model, ~1 mm per strike at every position | Done |
 
-[Demo video](hammering.webm)
+Demo videos: [Task 1](videos/task1_block_hammering.webm) · [Task 2](videos/task2_nail_hammering.webm) · [Task 3](videos/task3_two_arm_nail_hammering.webm) · [Task 4](videos/task4_pick_place_hammering.mp4)
 
 ## How it works
 

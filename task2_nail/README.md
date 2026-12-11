@@ -2,6 +2,8 @@
 
 [Back to the overview](../README.md)
 
+[Demo video: driving the nail](../videos/task2_nail_hammering.webm)
+
 The second task uses the same approach and controller switch, but the UR5 now has to drive a 2.0 x 40 mm nail into a wood block until the nail head is flush with the wood.
 
 **How it started.** After Task 1 I wanted a task with a result to check, not just a fixed number of hits. I defined it as: a nail pre-started 5 mm in softwood, driven flush, with the number of strikes and the aim measured.

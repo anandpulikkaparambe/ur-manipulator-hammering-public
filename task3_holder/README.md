@@ -2,6 +2,8 @@
 
 [Back to the overview](../README.md)
 
+[Demo video: two arms, holder and hammer](../videos/task3_two_arm_nail_hammering.webm)
+
 In [Task 2](../task2_nail/README.md) the nail was pre-started 5 mm into the wood, so it stood on its own. In this task the nail stands with its tip on the wood, and a second UR5 with a Robotiq 2F-140 gripper holds it upright while the hammer arm sets it. [Task 4](../task4_pick/README.md) adds a pick and place before this.
 
 ## How it started

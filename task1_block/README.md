@@ -2,6 +2,8 @@
 
 [Back to the overview](../README.md)
 
+[Demo video: block hammering](../videos/task1_block_hammering.webm)
+
 The first task, and where the project started: a UR arm with a hammer strikes a block 10 times with a Cartesian compliance controller, and I measured the joint jerk after each impact on all 9 UR models.
 
 ## How it started
