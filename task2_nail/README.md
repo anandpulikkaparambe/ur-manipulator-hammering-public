@@ -4,6 +4,8 @@
 
 The second task uses the same approach and controller switch, but the UR5 now has to drive a 2.0 x 40 mm nail into a wood block until the nail head is flush with the wood.
 
+**How it started.** After Task 1 I wanted a task with a result to check, not just a fixed number of hits. I defined it as: a nail pre-started 5 mm in softwood, driven flush, with the number of strikes and the aim measured.
+
 **Holding the nail.** In this task no second robot holds the nail. The nail is pre-started 5 mm into the wood, as a carpenter does with a first light tap, so it stands on its own. [Task 3](../task3_holder/README.md) adds a second arm that holds the nail for the first 5 mm.
 
 **Nail model.** The nail sits on a prismatic joint. The wood resistance is Coulomb friction on that joint (300 N, a placeholder value), so the nail only moves while the hammer pushes harder than that. Only the nail head has a collision shape, so the shank can pass through the wood block.
@@ -25,4 +27,7 @@ What I found:
 Limits of this first version:
 - The nail goes in because the arm keeps pushing (about 460 N for about 0.7 s, limited by the wrist joint effort) against the 300 N friction, not because of the energy of the hit. Gazebo's 1 ms rigid contact cannot resolve a real steel-on-steel hit, which lasts about 0.2 ms.
 - Close to flush the contact force rises to about 950 N. In one strike the nail came back out 0.4 mm before the next strike drove it flush.
-- Next step: an impact model (Hertz / Hunt-Crossley contact) that gives the drive per strike from the hammer speed, to replace the constant friction.
+
+**Current status:** done. Re-run after the code was split into one package per task (December 2026): flush after 22 strikes, 44 s.
+
+**Next:** the impact nail model of [Task 4](../task4_pick/README.md), where the drive per strike comes from the hammer speed instead of the arm's push.
