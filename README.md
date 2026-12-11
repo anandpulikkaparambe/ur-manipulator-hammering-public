@@ -20,18 +20,6 @@ Every task uses the same pipeline:
 
 The code is split into one ROS 2 package per task, on top of a shared package (approach, controller switch, strikes, second-arm client, Gazebo model spawning).
 
-## Progress
-
-| When | Step | Task |
-|---|---|---|
-| Nov–Dec 2025 | First ROS 2 / MoveIt workspace with a UR3e | – |
-| Jun 2026 | First compliant strike on a block (UR5) | 1 |
-| Dec 2026 | Joint jerk analysis; the same strike on all 9 UR models | 1 |
-| Dec 2026 | Why the models differ: controller dynamics, joint effort limits, posture; force/torque sensor; steel block | 1 |
-| Dec 2026 | Nail into wood, closed loop on the depth | 2 |
-| Dec 2026 | Second UR5 with a gripper holds the nail; blows instead of presses | 3 |
-| Dec 2026 | Holder picks the nail and places it anywhere; impact nail model; faster start-up | 4 |
-
 ## Future plans
 
 - **One nail model for all nail tasks:** use the impact model of Task 4 in tasks 2 and 3 too.

@@ -8,7 +8,7 @@ The first task, and where the project started: a UR arm with a hammer strikes a 
 
 ## How it started
 
-The first version (June 2026) planned a path with MoveIt and then switched to the FZI Cartesian compliance controller. The first runs went wrong in instructive ways:
+The first version planned a path with MoveIt and then switched to the FZI Cartesian compliance controller. The first runs went wrong in instructive ways:
 - The strike target was computed for the wrist flange (`tool0`) while the controller expects the hammer head, 15 cm further out, so the arm was yanked 60 cm instead of striking.
 - The compliance controller "exploded" in Gazebo until the stiffness and PD gains were lowered (500 N/m, 0.05 / 0.05).
 - A TF lookup with "latest available" returned a pose from before the approach, so the first target was 34 cm off. The node now waits for a transform at the current simulation time.
@@ -85,7 +85,7 @@ Checked afterwards in the code and with extra runs on the UR5:
 
 ## Current status
 
-Done as an analysis. Re-run after the code was split into one package per task (December 2026): 10 strikes, 10 impacts, same contact height.
+Done as an analysis. Re-run after the code was split into one package per task: 10 strikes, 10 impacts, same contact height.
 
 ## Next
 

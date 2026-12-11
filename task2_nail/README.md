@@ -30,6 +30,6 @@ Limits of this first version:
 - The nail goes in because the arm keeps pushing (about 460 N for about 0.7 s, limited by the wrist joint effort) against the 300 N friction, not because of the energy of the hit. Gazebo's 1 ms rigid contact cannot resolve a real steel-on-steel hit, which lasts about 0.2 ms.
 - Close to flush the contact force rises to about 950 N. In one strike the nail came back out 0.4 mm before the next strike drove it flush.
 
-**Current status:** done. Re-run after the code was split into one package per task (December 2026): flush after 22 strikes, 44 s.
+**Current status:** done. Re-run after the code was split into one package per task: flush after 22 strikes, 44 s.
 
 **Next:** the impact nail model of [Task 4](../task4_pick/README.md), where the drive per strike comes from the hammer speed instead of the arm's push.

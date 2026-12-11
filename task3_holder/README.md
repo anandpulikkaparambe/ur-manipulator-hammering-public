@@ -60,7 +60,7 @@ The nail goes in about 1.7 mm per strike either way. The blow saves time and avo
 | Run | Taps to 5 mm | Result |
 |---|---|---|
 | Blow taps and blow drive | 11 (5.24 mm) | flush after 31 strikes, 60.6 s |
-| Default settings, re-run after the code split (December 2026) | 11 (5.25 mm) | flush after 34 strikes, 76.5 s |
+| Default settings, re-run after the code split | 11 (5.25 mm) | flush after 34 strikes, 76.5 s |
 
 ## Current status
 
