@@ -2,6 +2,8 @@
 
 [Back to the overview](../README.md)
 
+[Demo video: pick, place and hammering](<../Screencast from 2026-12-11 00-36-10-compressed.mp4>)
+
 In [Task 3](../task3_holder/README.md) the nail already stood on the wood. Here the holder arm (a UR5 with a Robotiq 2F-140) first fetches it: it takes the nail from a stand on the table, carries it over the wood and puts it down tip first at a target. Then it holds it while the hammer arm taps it 5 mm deep, lets go, and the hammer drives it flush. The stand and the target can be anywhere the holder can reach.
 
 ## How it started
